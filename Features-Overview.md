@@ -3,8 +3,8 @@
 In Unity, the option to enable or disable various options can be found under `Window > Animation Helper`
 ##### Sticky Properties
 Track changes made to hierarchy path and renaming of objects with animation properties.
-##### Additional Improvements to the Animation Editor
-Fix for a bug where renaming a property in the animation editor erroneously prepends an extra `/` to the last element of the path.
+##### Additional Improvements
+Fix for a bug where renaming a property in the animation editor erroneously prepends an extra `/` to the last element of its path.
 ### Scene Hierarchy
 ##### Tracking Changes to Hierarchy in the Unity Editor
 The `EditorHelper.HierarchyObjectPathChanged` event fires whenever there was a change to the scene hierarchy. **Note: this only works in the editor while not playing.**
