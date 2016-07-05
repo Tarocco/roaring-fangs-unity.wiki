@@ -1,5 +1,2 @@
-Welcome to the roaring-fangs-unity wiki!
-
-Something like that...
-
-###TODO
+## What is the Roaring Fangs Unity library?
+Roaring Fangs Unity library is a multi-purpose library for Unity that Roaring Fangs LLC use for their games. It includes highly-reusable code and many utility libraries and helpers / improvements to the Unity editor. Currently, this library is in its infancy and needs a lot of work. Most of our efforts are currently placed on our game-specific code right now. As time goes on, we hope to introduce useful, helpful features into this library that can be use in just about any Unity project.
