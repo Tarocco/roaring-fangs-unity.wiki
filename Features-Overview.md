@@ -10,7 +10,7 @@ Fix for a bug where renaming a property in the animation editor erroneously prep
 The `EditorHelper.HierarchyObjectPathChanged` event fires whenever there was a change to the scene hierarchy. **Note: this only works in the editor while not playing.**
 ### Inspector Editor
 ##### Integrated Support for Object Properties
-You can write a full property (VS shortcut `propfull`) with `get`/`set` accessors corresponding to a backing field of the same type with Unity inspector editor invocation, including Undo/Redo support and delayed editor property fields. Use `SerializeField` and `AutoPropertyField` on the backing field of the property to associate it with a given property. Fields prefixed with underscores, `AutoPropertyAttribute` will automatically be associated with the property of the same name trimmed of underscores, avoiding the need to specify the property name in the attribute.
+You can write a full property (VS shortcut `propfull`) with `get`/`set` accessors corresponding to a backing field of the same type with Unity inspector editor invocation, including Undo/Redo support and delayed editor property fields. Use `SerializeField` and `AutoPropertyField` on the backing field of the property to associate it with a given property. Fields prefixed with underscores will by default be associated with the property of the name trimmed of underscores, avoiding the need to always specify the property name in the attribute.
 
 ###### _Example_
 ```csharp
