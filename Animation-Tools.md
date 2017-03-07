@@ -1,1 +1,1 @@
-TODO
+The animation tools are not currently being developed and rely on a heavily modified version of [Unity Sprites and Bones](https://github.com/Tarocco/UnitySpritesAndBones). In the future, these will instead support the [Unity Anima2D](https://www.assetstore.unity3d.com/en/#!/content/79840) 2D skeletal animation plug-in.
