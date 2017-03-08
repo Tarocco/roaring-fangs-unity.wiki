@@ -1,6 +1,6 @@
 Overview
 -----
-The Animator component in Unity relies on its own internal finite state machine to determine how a model should be animated. It uses a heavily optimized state machine (Animator Controller) to control its inbuilt animation features. The `RoaringFangs.ASM` classes allow you to take advantage of its state machine and the extensive Unity Editor support for defining its structure and logic.
+The Animator component in Unity relies on its own internal finite state machine to determine how a model should be animated. It uses a heavily optimized state machine (Animator Controller) to control its inbuilt animation features. The classes in the `RoaringFangs.ASM` namespace allow you to take advantage of its state machine and the extensive Unity Editor support for defining its structure and logic.
 
 Design Goals
  - Promote an intuitive approach using familiar Animator editor, assets and components
