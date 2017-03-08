@@ -19,3 +19,12 @@ These two classes go hand-in-hand when defining the structure of our ASM.
  - `StateController` overrides `StateMachineBehavior`'s basic state (machine) methods such as `OnStateEnter/Exit()` and replaces them with deferred (queued) calls to _verify_ and _managed_ versions of these methods.
  - Once per `Update()` or by calling `Process()`, `ControlledStateManager` asserts that all of the the `StateController`s on a state the Animator is entering/exiting are valid by calling `StateController.OnManagedStateVerifyEnter/Exit()` on each one.
  - If any `StateController` _verify_ method throws an exception, none of the enqueued `StateController` operations for that state are called and the `ControlledStateManager` will return to its prior state without invoking the prior state's managed state methods.
+ 
+All transition logic should be handled by Animator _parameters_ and direct calls to `Animator.Play()` should not be used. Animator _trigger_ parameters and transitions are ideal for this.
+
+
+`SceneState`
+-----
+A `SceneState` is a `StateController` that lets you load and unload scenes upon state entry and exit, as well as instantiate objects after all (asynchronous) scene load coroutine operations for the state in the `ControlledStateManager` queue have completed and the active scene for the state has been set. Two lists of scenes can be loaded or unloaded in parallel at a time. The second list will only be loaded as soon as all of the scenes in the first list have finished loading, and objects will be instantiated after all scenes have been loaded and setting the active scene.
+
+`SceneStates` can be configured to only load or unload a scene when they are entered or exited so that a scene can be loaded for the duration of being in a sub-state machine. For example, a "Gameplay Add-in" scene might contain several prefabs necessary for tracking scores and game events and need to exist for the entire duration of a session through multiple level state transitions until finally returning to a main menu when it is unloaded. By having a load-only `SceneState` at the sub-state machine entrance and an unload-only `SceneState` at its exit, the scene is loaded for the entire _lifecycle_ of the sub-state machine.
