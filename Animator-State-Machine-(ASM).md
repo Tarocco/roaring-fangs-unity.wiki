@@ -2,11 +2,17 @@ Overview
 -----
 The Animator component in Unity relies on its own internal finite state machine to determine how a model should be animated. It uses a heavily optimized state machine (Animator Controller) to control its inbuilt animation features. The `RoaringFangs.ASM` classes allow you to take advantage of its state machine and the extensive Unity Editor support for defining its structure and logic.
 
+Design Goals
+ - Promote an intuitive approach using familiar Animator editor, assets and components
+ - Find a robust, uncomplicated manner of meshing with Unity's way of doing things
+ - Make it deterministic and reliable for managing critical portions of the game.
+ - Fail gracefully and informatively with an appropriate level of fault tolerance
+
 Some key features include
  - Ability to define state entry/exit _verify_ methods for asserting preconditions and graceful operation rollback
- - Queuing of state behavior execution
- - Coroutine queue for chaining dependent asynchronous operations (such as scene loading and feature detection)
- - Tags for finding behaviors on states at runtime
+ - Queuing of state controller method execution
+ - Coroutine queue for chaining dependent asynchronous operations (such as scene loading)
+ - Tags for finding state controller behaviors on states at runtime
  - Runtime-accessible events for any (managed) state entry, update or exit
 
 `StateController` and `ControlledStateManager`
