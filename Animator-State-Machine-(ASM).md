@@ -26,7 +26,7 @@ These two classes go hand-in-hand when defining the structure of our ASM.
  - Once per `Update()` or by calling `Process()`, `ControlledStateManager` asserts that all of the the `StateController`s on a state the Animator is entering/exiting are valid by calling `StateController.OnManagedStateVerifyEnter/Exit()` on each one.
  - If any `StateController` _verify_ method throws an exception, none of the enqueued `StateController` operations for that state are called and the `ControlledStateManager` will return to its prior state without invoking the prior state's managed state methods.
  
-All transition logic should be handled by Animator _parameters_ and direct calls to `Animator.Play()` should not be used. Animator _trigger_ parameters and transitions are ideal for this.
+All transition logic should be handled by Animator _parameters_ and not direct calls to `Animator.Play()`. Animator _trigger_ parameters and transitions are ideal for this.
 
 
 `SceneState`
